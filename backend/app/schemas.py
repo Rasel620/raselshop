@@ -119,6 +119,7 @@ class UserOut(BaseModel):
     email: str
     phone: str = ""
     address: str = ""
+    created_at: Optional[datetime] = None
 
     class Config:
         from_attributes = True

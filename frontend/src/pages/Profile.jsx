@@ -18,6 +18,10 @@ export default function Profile() {
     }
     setForm({ name: user.name || '', phone: user.phone || '', address: user.address || '' })
     api.myOrders().then(setOrders).catch(() => {})
+    // Arriving from the header menu's "My Orders" jumps to the order list
+    if (window.location.hash === '#my-orders') {
+      setTimeout(() => document.getElementById('my-orders')?.scrollIntoView({ behavior: 'smooth' }), 150)
+    }
   }, [user])
 
   if (!user) return null
@@ -45,7 +49,10 @@ export default function Profile() {
         <div className="avatar">{(user.name || '?').trim().charAt(0).toUpperCase()}</div>
         <div>
           <h2>{t.myProfile}</h2>
-          <p className="note">{user.email}</p>
+          <p className="note">
+            {user.email}
+            {user.created_at && <> · {t.joined}: {new Date(user.created_at).toLocaleDateString()}</>}
+          </p>
         </div>
         <button
           className="btn small danger profile-logout"
@@ -71,7 +78,7 @@ export default function Profile() {
         <button className="btn">{t.save}</button>
       </form>
 
-      <section className="orders-section">
+      <section className="orders-section" id="my-orders">
         <h3>{t.myOrders}</h3>
         {orders.length === 0 ? (
           <p className="note">{t.noOrders} <Link to="/" className="link">{t.continueShopping}</Link></p>

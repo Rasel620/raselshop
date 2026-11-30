@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useStore } from '../context/StoreContext'
 
@@ -16,6 +17,20 @@ export function LogoMark({ size = 36 }) {
 export default function Header() {
   const { t, lang, setLang, cartCount, user, logoutUser } = useStore()
   const location = useLocation()
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuRef = useRef(null)
+
+  // Close the profile menu on navigation or a click anywhere outside it
+  useEffect(() => {
+    setMenuOpen(false)
+  }, [location.pathname])
+  useEffect(() => {
+    function onDocClick(e) {
+      if (menuRef.current && !menuRef.current.contains(e.target)) setMenuOpen(false)
+    }
+    document.addEventListener('mousedown', onDocClick)
+    return () => document.removeEventListener('mousedown', onDocClick)
+  }, [])
 
   function onLogoClick(e) {
     // Clicking the logo goes home — and refreshes the page if already home
@@ -44,10 +59,25 @@ export default function Header() {
         </Link>
         <Link to="/wishlist">{t.wishlist}</Link>
         {user ? (
-          <>
-            <Link to="/profile" className="user-name">{user.name}</Link>
-            <button className="lang-btn" onClick={logoutUser}>{t.logout}</button>
-          </>
+          <div className="profile-menu" ref={menuRef}>
+            <button className="profile-btn" onClick={() => setMenuOpen((open) => !open)}>
+              <span className="avatar-sm">{(user.name || '?').trim().charAt(0).toUpperCase()}</span>
+              <span className="profile-btn-name">{user.name}</span>
+              <span className="caret">▾</span>
+            </button>
+            {menuOpen && (
+              <div className="profile-dropdown">
+                <div className="dropdown-head">
+                  <strong>{user.name}</strong>
+                  <small>{user.email}</small>
+                </div>
+                <Link to="/profile">{t.myProfile}</Link>
+                <Link to="/profile#my-orders">{t.myOrders}</Link>
+                <Link to="/wishlist">{t.wishlist}</Link>
+                <button onClick={logoutUser}>{t.logout}</button>
+              </div>
+            )}
+          </div>
         ) : (
           <>
             <Link to="/login">{t.login}</Link>
