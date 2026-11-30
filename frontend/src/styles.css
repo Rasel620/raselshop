@@ -183,6 +183,11 @@ td select { padding: 6px; border-radius: 6px; border: 1px solid #ddd; }
 }
 
 /* ---------- Admin panel (sidebar layout) ---------- */
+.admin-main { max-width: 1320px; min-height: 100vh; }
+.admin-login { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+.admin-brand { display: flex; align-items: center; gap: 10px; justify-content: center; margin-bottom: 6px; }
+.admin-brand img { width: 44px; height: 44px; object-fit: contain; }
+.admin-brand strong { font-size: 24px; color: var(--text); }
 .admin-layout { display: grid; grid-template-columns: 224px 1fr; gap: 20px; align-items: start; }
 .admin-side { background: #fff; border: 1px solid #e8e8ea; border-radius: 12px; padding: 14px; position: sticky; top: 16px; display: flex; flex-direction: column; gap: 4px; }
 .side-title { font-weight: 800; font-size: 15px; padding: 6px 10px 12px; color: #14201c; }

@@ -184,7 +184,11 @@ export default function Admin() {
 
   if (!token) {
     return (
-      <main className="center">
+      <main className="center admin-login">
+        <div className="admin-brand">
+          <img src="/logo-rs.png" alt="RaselShop" />
+          <strong>RaselShop</strong>
+        </div>
         <h2>{t.adminLogin}</h2>
         {step === 'login' ? (
           <form className="form narrow" onSubmit={login}>
@@ -235,7 +239,7 @@ export default function Admin() {
   )
 
   return (
-    <main>
+    <main className="admin-main">
       <div className="admin-layout">
         <aside className="admin-side">
           <div className="side-title">{t.admin} · {profile?.shop_name || 'RaselShop'}</div>
