@@ -62,7 +62,7 @@ export const translations = {
     alreadyHaveAccount: 'Already have an account?',
     noAccount: "Don't have an account?",
     continueWithGoogle: 'Continue with Google',
-    googleNotSetup: 'Google login will work after the shop owner adds the free Google Client ID (see README).',
+
     verificationCode: 'Verification code',
     verify: 'Verify & Login',
     codeSent: 'A 6-digit code was sent to the admin email.',
@@ -208,7 +208,7 @@ export const translations = {
     alreadyHaveAccount: 'আগেই অ্যাকাউন্ট আছে?',
     noAccount: 'অ্যাকাউন্ট নেই?',
     continueWithGoogle: 'Google দিয়ে চালিয়ে যান',
-    googleNotSetup: 'দোকানের মালিক ফ্রি Google Client ID যোগ করলে Google লগইন চালু হবে (README দেখুন)।',
+
     verificationCode: 'ভেরিফিকেশন কোড',
     verify: 'ভেরিফাই করে লগইন',
     codeSent: 'অ্যাডমিনের ইমেইলে ৬ সংখ্যার কোড পাঠানো হয়েছে।',

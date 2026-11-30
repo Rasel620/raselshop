@@ -45,15 +45,8 @@ export default function GoogleButton() {
     }
   }, [])
 
-  if (!CLIENT_ID) {
-    return (
-      <div className="google-box">
-        <button type="button" className="google-btn" disabled>
-          <span className="g-logo">G</span> {t.continueWithGoogle}
-        </button>
-        <p className="note">{t.googleNotSetup}</p>
-      </div>
-    )
-  }
+  // Not configured: show nothing. A public shop never displays
+  // setup instructions or a dead button to customers.
+  if (!CLIENT_ID) return null
   return <div className="google-box"><div ref={ref}></div></div>
 }
