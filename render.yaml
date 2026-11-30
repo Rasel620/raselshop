@@ -1,0 +1,43 @@
+# RaselShop on Render — backend API (FastAPI) + frontend (static site).
+# The database lives on Neon (free PostgreSQL, never expires):
+# paste the Neon connection string into the backend's DATABASE_URL
+# in the Render dashboard (Environment tab) after creating the Blueprint.
+services:
+  - type: web
+    name: raselshop-api
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://raselshop.onrender.com
+
+  - type: web
+    name: raselshop
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://raselshop-api.onrender.com
+      - key: VITE_PAYMENT_NUMBER
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
