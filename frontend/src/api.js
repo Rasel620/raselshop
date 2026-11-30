@@ -6,14 +6,25 @@ function adminHeaders() {
 }
 
 async function request(path, options = {}) {
+  // Headers must be merged AFTER spreading options: spreading options last
+  // would replace the whole headers object and drop the JSON Content-Type,
+  // which makes the API reject the body (422) on every request that carries
+  // its own headers (profile save, logged-in checkout, all admin writes).
+  const { headers: extraHeaders, ...rest } = options
   const res = await fetch(`${API_URL}${path}`, {
-    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
-    ...options,
+    ...rest,
+    headers: { 'Content-Type': 'application/json', ...(extraHeaders || {}) },
   })
   if (!res.ok) {
     let detail = 'Request failed'
     try {
-      detail = (await res.json()).detail || detail
+      const data = await res.json()
+      if (typeof data.detail === 'string') {
+        detail = data.detail
+      } else if (Array.isArray(data.detail)) {
+        // FastAPI validation errors: a list of {msg, ...} objects
+        detail = data.detail.map((d) => d.msg).filter(Boolean).join(', ') || detail
+      }
     } catch {}
     throw new Error(detail)
   }
