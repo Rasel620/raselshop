@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 360" width="1240" height="360">
+  <defs>
+    <linearGradient id="markGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Logo mark: shopping bag with a lightning bolt, for an electronics & gadget shop -->
+  <g transform="translate(30,30)">
+    <rect x="0" y="0" width="300" height="300" rx="72" fill="url(#markGrad)"/>
+    <path d="M82 122h136l-11.6 97a27 27 0 0 1-27 23.8H120.6a27 27 0 0 1-27-23.8L82 122z" fill="#ffffff" opacity="0.96"/>
+    <path d="M112.5 122v-15a37.5 37.5 0 0 1 75 0v15" fill="none" stroke="#ffffff" stroke-width="17"/>
+    <path d="M161.4 146 130 190h21.8l-6.4 34 31.4-44h-21.8l6.4-34z" fill="#f59e0b"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="375" y="218" font-family="'DejaVu Sans','Segoe UI',Arial,sans-serif" font-size="128" font-weight="bold" letter-spacing="-2">
+    <tspan fill="#0b3b38">Rasel</tspan><tspan fill="#16a34a">Shop</tspan>
+  </text>
+</svg>
