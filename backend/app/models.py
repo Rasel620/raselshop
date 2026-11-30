@@ -25,6 +25,18 @@ class Product(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
 
 
+class Category(Base):
+    """Shop categories, managed from the admin panel. Products keep the
+    category NAME as a string (simple + search-friendly); renaming a
+    category rewrites the name on its products."""
+
+    __tablename__ = "categories"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String(100), nullable=False, unique=True, index=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+
 class User(Base):
     __tablename__ = "users"
 

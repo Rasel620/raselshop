@@ -51,6 +51,16 @@ export const api = {
       headers: { Authorization: `Bearer ${localStorage.getItem('user_token')}` },
     }),
   adminProfile: () => request('/api/admin/profile', { headers: adminHeaders() }),
+  getCategoriesAdmin: () => request('/api/admin/categories', { headers: adminHeaders() }),
+  createCategory: (name) =>
+    request('/api/admin/categories', { method: 'POST', headers: adminHeaders(), body: JSON.stringify({ name }) }),
+  renameCategory: (id, name) =>
+    request(`/api/admin/categories/${id}`, { method: 'PUT', headers: adminHeaders(), body: JSON.stringify({ name }) }),
+  deleteCategory: (id) =>
+    request(`/api/admin/categories/${id}`, { method: 'DELETE', headers: adminHeaders() }),
+  getUsersAdmin: () => request('/api/admin/users', { headers: adminHeaders() }),
+  deleteUserAdmin: (id) =>
+    request(`/api/admin/users/${id}`, { method: 'DELETE', headers: adminHeaders() }),
 
   register: (data) =>
     request('/api/auth/register', { method: 'POST', body: JSON.stringify(data) }),

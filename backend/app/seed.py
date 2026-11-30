@@ -69,6 +69,17 @@ SAMPLE_PRODUCTS = [
 ]
 
 
+def seed_categories(db: Session):
+    """First run only: build the categories table from the categories the
+    products already use, so the admin panel starts with the real list."""
+    if db.query(models.Category).count() == 0:
+        names = sorted({p.category for p in db.query(models.Product).all()})
+        for name in names:
+            if name:
+                db.add(models.Category(name=name))
+        db.commit()
+
+
 def seed_products(db: Session):
     if db.query(models.Product).count() == 0:
         for data in SAMPLE_PRODUCTS:

@@ -4,8 +4,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .database import Base, SessionLocal, engine
-from .routers import admin_auth, auth_users, orders, products
-from .seed import seed_products
+from .routers import admin_auth, admin_manage, auth_users, orders, products
+from .seed import seed_categories, seed_products
 
 Base.metadata.create_all(bind=engine)
 
@@ -26,6 +26,7 @@ def on_startup():
     db = SessionLocal()
     try:
         seed_products(db)
+        seed_categories(db)
     finally:
         db.close()
 
@@ -39,3 +40,4 @@ app.include_router(products.router)
 app.include_router(orders.router)
 app.include_router(auth_users.router)
 app.include_router(admin_auth.router)
+app.include_router(admin_manage.router)

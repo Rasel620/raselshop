@@ -90,6 +90,7 @@ def admin_profile(db: Session = Depends(get_db)):
         "email": ADMIN_EMAIL,
         "shop_name": "RaselShop",
         "total_products": len(products),
+        "total_customers": db.query(models.User).count(),
         "total_orders": len(orders),
         "pending_orders": sum(1 for o in orders if o.status == "pending"),
         "total_revenue": sum(o.total for o in orders if o.status != "cancelled"),

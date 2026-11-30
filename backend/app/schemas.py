@@ -155,3 +155,31 @@ class AdminVerify(BaseModel):
 
 class AdminLoginOut(BaseModel):
     token: str
+
+
+# ---------- Admin management (categories + customers) ----------
+class CategoryIn(BaseModel):
+    name: str = Field(min_length=1, max_length=100)
+
+
+class CategoryOut(BaseModel):
+    id: int
+    name: str
+    product_count: int = 0
+
+    class Config:
+        from_attributes = True
+
+
+class AdminUserOut(BaseModel):
+    id: int
+    name: str
+    email: str
+    phone: str = ""
+    address: str = ""
+    auth_provider: str = "email"
+    created_at: Optional[datetime] = None
+    order_count: int = 0
+
+    class Config:
+        from_attributes = True
