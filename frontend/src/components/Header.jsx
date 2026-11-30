@@ -38,6 +38,7 @@ export default function Header() {
       </Link>
       <nav className="nav">
         <Link to="/">{t.home}</Link>
+        <Link to="/services">{t.services}</Link>
         <Link to="/cart">
           {t.cart} {cartCount > 0 && <span className="badge">{cartCount}</span>}
         </Link>

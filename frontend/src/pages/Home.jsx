@@ -45,13 +45,6 @@ export default function Home() {
         <p>{t.heroText}</p>
       </section>
 
-      <section className="service-strip">
-        <span>{t.homeDelivery}</span>
-        <span>{t.codAvailable}</span>
-        <span>{t.returnPolicy}</span>
-        <span>{t.warrantyIncluded}</span>
-      </section>
-
       <div className="toolbar">
         <input
           className="search"

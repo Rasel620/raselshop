@@ -27,9 +27,9 @@ export default function Footer() {
         <div className="footer-col">
           <h4>{t.customerService}</h4>
           <Link to="/profile">{t.trackOrder}</Link>
+          <Link to="/services">{t.services}</Link>
+          <Link to="/services">{t.returnPolicy}</Link>
           <span>{t.paymentHelp}</span>
-          <span>{t.returnPolicy}</span>
-          <span>{t.codAvailable}</span>
         </div>
 
         <div className="footer-col">
