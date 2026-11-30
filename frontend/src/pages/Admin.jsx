@@ -2,6 +2,7 @@ import { Fragment, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api'
 import { useStore } from '../context/StoreContext'
+import { FALLBACK_IMG } from '../i18n'
 
 const emptyProduct = {
   name_en: '', name_bn: '', description_en: '', description_bn: '',
@@ -127,14 +128,25 @@ export default function Admin() {
 
   async function deleteProduct(id) {
     if (!confirm(t.delete + '?')) return
-    await api.deleteProduct(id)
-    loadAll()
+    setError('')
+    try {
+      await api.deleteProduct(id)
+      loadAll()
+    } catch (err) {
+      setError(err.message)
+    }
   }
 
   // ---------- Orders ----------
   async function changeStatus(id, status) {
-    await api.updateOrderStatus(id, status)
-    loadAll()
+    setError('')
+    try {
+      await api.updateOrderStatus(id, status)
+      loadAll()
+    } catch (err) {
+      setError(err.message)
+      loadAll()
+    }
   }
 
   // ---------- Categories ----------
@@ -178,8 +190,13 @@ export default function Admin() {
   // ---------- Customers ----------
   async function removeUser(u) {
     if (!confirm(t.deleteUserConfirm)) return
-    await api.deleteUserAdmin(u.id)
-    loadAll()
+    setError('')
+    try {
+      await api.deleteUserAdmin(u.id)
+      loadAll()
+    } catch (err) {
+      setError(err.message)
+    }
   }
 
   if (!token) {
@@ -315,7 +332,7 @@ export default function Admin() {
                   <tbody>
                     {shownProducts.map((p) => (
                       <tr key={p.id}>
-                        <td>{p.image_url ? <img className="thumb" src={p.image_url} alt="" /> : null}</td>
+                        <td><img className="thumb" src={p.image_url || FALLBACK_IMG} alt="" onError={(e) => { if (e.currentTarget.src !== FALLBACK_IMG) e.currentTarget.src = FALLBACK_IMG }} /></td>
                         <td>{p.name_en}<br /><small>{p.name_bn}</small></td>
                         <td>{p.category}</td>
                         <td>{money(p.price)}</td>

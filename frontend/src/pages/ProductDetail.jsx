@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api } from '../api'
 import { useStore } from '../context/StoreContext'
-import { productDescription, productName } from '../i18n'
+import { FALLBACK_IMG, productDescription, productName } from '../i18n'
 import ProductCard from '../components/ProductCard'
 
 // Daraz-style product details page:
@@ -37,9 +37,6 @@ export default function ProductDetail() {
   const discount = product.old_price
     ? Math.round((1 - product.price / product.old_price) * 100)
     : 0
-  // Stable demo rating per product until real reviews exist
-  const rating = (4.2 + (product.id % 8) / 10).toFixed(1)
-  const ratingCount = 17 + product.id * 13
 
   function buyNow() {
     addToCart(product, quantity)
@@ -55,23 +52,18 @@ export default function ProductDetail() {
 
       <div className="detail-page">
         <div className="detail-image">
-          <img src={product.image_url} alt={product.name_en} />
+          <img
+            src={product.image_url || FALLBACK_IMG}
+            alt={product.name_en}
+            onError={(e) => { if (e.currentTarget.src !== FALLBACK_IMG) e.currentTarget.src = FALLBACK_IMG }}
+          />
           {discount > 0 && <span className="discount">-{discount}%</span>}
         </div>
 
         <div className="detail-info">
           <h1>{productName(product, lang)}</h1>
-          <div className="rating-row">
-            <span className="stars">
-              {'★'.repeat(Math.round(rating))}
-              {'☆'.repeat(5 - Math.round(rating))}
-            </span>
-            <span>
-              {rating} | {ratingCount} {t.ratings}
-            </span>
-          </div>
           <p className="brand-row">
-            {t.brand}: <strong>{product.category}</strong> | {t.category}: {product.category}
+            {t.category}: <strong>{product.category}</strong>
           </p>
 
           <div className="price-block">

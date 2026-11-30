@@ -22,7 +22,10 @@ export default function Home() {
     const timer = setTimeout(() => {
       api
         .getProducts(search, category)
-        .then(setProducts)
+        .then((p) => {
+          setProducts(p)
+          setError('')
+        })
         .catch((e) => setError(e.message))
         .finally(() => setLoading(false))
       // "Did you mean ...?" — for spelling mistakes in the search box

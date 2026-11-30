@@ -166,6 +166,18 @@ def delete_product(product_id: int, db: Session = Depends(get_db)):
     product = db.query(models.Product).filter(models.Product.id == product_id).first()
     if not product:
         raise HTTPException(status_code=404, detail="Product not found")
+    # Order items reference the product; deleting it would break the order
+    # history (and the database foreign key). Refuse with a clear message.
+    ordered = (
+        db.query(models.OrderItem)
+        .filter(models.OrderItem.product_id == product_id)
+        .count()
+    )
+    if ordered:
+        raise HTTPException(
+            status_code=400,
+            detail="This product has past orders and cannot be deleted. Set its stock to 0 to hide it from buyers.",
+        )
     db.delete(product)
     db.commit()
     return {"ok": True}

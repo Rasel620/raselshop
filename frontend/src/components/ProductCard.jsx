@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useStore } from '../context/StoreContext'
-import { productName } from '../i18n'
+import { FALLBACK_IMG, productName } from '../i18n'
 
 export default function ProductCard({ product }) {
   const { t, lang, addToCart, wishlist, toggleWishlist } = useStore()
@@ -12,7 +12,12 @@ export default function ProductCard({ product }) {
   return (
     <div className="card">
       <Link to={`/product/${product.id}`}>
-        <img src={product.image_url} alt={product.name_en} loading="lazy" />
+        <img
+          src={product.image_url || FALLBACK_IMG}
+          alt={product.name_en}
+          loading="lazy"
+          onError={(e) => { if (e.currentTarget.src !== FALLBACK_IMG) e.currentTarget.src = FALLBACK_IMG }}
+        />
       </Link>
       {discount > 0 && <span className="discount">-{discount}%</span>}
       <button

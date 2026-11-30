@@ -225,6 +225,7 @@ td select { padding: 6px; border-radius: 6px; border: 1px solid #ddd; }
 .order-detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; font-size: 13.5px; line-height: 1.5; }
 .low-stock-box { background: #fff8e6; border: 1px solid #f0dfa8; border-radius: 12px; padding: 12px 16px; margin-top: 14px; font-size: 14px; }
 .form-preview { width: 120px; height: 120px; object-fit: cover; border-radius: 10px; border: 1px solid #eee; }
+.row-center { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .st-pending { background: #fdf3e0; color: #9a6a00; }
 .st-confirmed { background: #e7f0fe; color: #1a56db; }
 .st-delivered { background: #e6f4ea; color: #177245; }

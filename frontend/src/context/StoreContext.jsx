@@ -40,14 +40,19 @@ export function StoreProvider({ children }) {
   const t = translations[lang]
 
   function addToCart(product, quantity = 1) {
+    // Never let the cart hold more than the available stock — otherwise
+    // the order only fails at the very end of checkout.
+    const cap = typeof product.stock === 'number' && product.stock > 0 ? product.stock : quantity
     setCart((prev) => {
       const found = prev.find((i) => i.product.id === product.id)
       if (found) {
         return prev.map((i) =>
-          i.product.id === product.id ? { ...i, quantity: i.quantity + quantity } : i
+          i.product.id === product.id
+            ? { ...i, quantity: Math.min(cap, i.quantity + quantity) }
+            : i
         )
       }
-      return [...prev, { product, quantity }]
+      return [...prev, { product, quantity: Math.min(cap, quantity) }]
     })
   }
 
@@ -57,7 +62,13 @@ export function StoreProvider({ children }) {
 
   function setQuantity(productId, quantity) {
     if (quantity < 1) return removeFromCart(productId)
-    setCart((prev) => prev.map((i) => (i.product.id === productId ? { ...i, quantity } : i)))
+    setCart((prev) =>
+      prev.map((i) => {
+        if (i.product.id !== productId) return i
+        const cap = typeof i.product.stock === 'number' && i.product.stock > 0 ? i.product.stock : quantity
+        return { ...i, quantity: Math.min(cap, quantity) }
+      })
+    )
   }
 
   function clearCart() {

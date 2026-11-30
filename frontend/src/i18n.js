@@ -174,6 +174,7 @@ export const translations = {
     deleteCategoryConfirm: 'Delete this category?',
     details: 'Details',
     hide: 'Hide',
+    calculatedAtCheckout: 'Calculated at checkout',
     noProductsFound: 'No products found.',
     noProducts: 'No products found.',
     loading: 'Loading...',
@@ -354,6 +355,7 @@ export const translations = {
     deleteCategoryConfirm: 'এই ক্যাটাগরি ডিলিট করবেন?',
     details: 'বিবরণ',
     hide: 'লুকান',
+    calculatedAtCheckout: 'চেকআউটে হিসাব হবে',
     noProductsFound: 'কোনো পণ্য পাওয়া যায়নি।',
     noProducts: 'কোনো পণ্য পাওয়া যায়নি।',
     loading: 'লোড হচ্ছে...',
@@ -366,6 +368,11 @@ export const translations = {
 export function productName(product, lang) {
   return lang === 'bn' && product.name_bn ? product.name_bn : product.name_en
 }
+
+// Shown when a product has no photo (or the photo fails to load), so the
+// shop never displays a broken-image icon.
+export const FALLBACK_IMG =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><rect width='600' height='600' fill='%23eef1ef'/><text x='50%' y='52%' font-family='sans-serif' font-size='30' fill='%2371807a' text-anchor='middle'>RaselShop</text></svg>"
 
 export function productDescription(product, lang) {
   return lang === 'bn' && product.description_bn ? product.description_bn : product.description_en

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useStore } from '../context/StoreContext'
-import { productName } from '../i18n'
+import { FALLBACK_IMG, productName } from '../i18n'
 
 export default function Cart() {
   const { t, lang, cart, setQuantity, removeFromCart, cartTotal } = useStore()
@@ -21,7 +21,11 @@ export default function Cart() {
       <div className="cart-list">
         {cart.map(({ product, quantity }) => (
           <div key={product.id} className="cart-item">
-            <img src={product.image_url} alt={product.name_en} />
+            <img
+              src={product.image_url || FALLBACK_IMG}
+              alt={product.name_en}
+              onError={(e) => { if (e.currentTarget.src !== FALLBACK_IMG) e.currentTarget.src = FALLBACK_IMG }}
+            />
             <div className="cart-info">
               <strong>{productName(product, lang)}</strong>
               <span>৳{product.price.toLocaleString()}</span>
@@ -40,7 +44,7 @@ export default function Cart() {
       </div>
       <div className="summary">
         <div><span>{t.subtotal}</span><span>৳{cartTotal.toLocaleString()}</span></div>
-        <div><span>{t.delivery}</span><span>{t.free}</span></div>
+        <div><span>{t.delivery}</span><span>{t.calculatedAtCheckout}</span></div>
         <div className="total"><span>{t.total}</span><span>৳{cartTotal.toLocaleString()}</span></div>
         <Link to="/checkout" className="btn">{t.checkout}</Link>
       </div>

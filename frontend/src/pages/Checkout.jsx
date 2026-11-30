@@ -24,6 +24,7 @@ export default function Checkout() {
   const [voucher, setVoucher] = useState('')
   const [voucherState, setVoucherState] = useState('') // '' | 'ok' | 'bad'
   const [phoneError, setPhoneError] = useState('')
+  const [payNumError, setPayNumError] = useState('')
   const [placed, setPlaced] = useState(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -36,6 +37,7 @@ export default function Checkout() {
   function change(e) {
     setForm({ ...form, [e.target.name]: e.target.value })
     if (e.target.name === 'phone') setPhoneError('')
+    if (e.target.name === 'payment_number') setPayNumError('')
   }
 
   function applyVoucher() {
@@ -46,6 +48,10 @@ export default function Checkout() {
     e.preventDefault()
     if (!PHONE_OK.test(form.phone.trim())) {
       setPhoneError(t.phoneInvalid)
+      return
+    }
+    if (form.payment_method !== 'cod' && !PHONE_OK.test(form.payment_number.trim())) {
+      setPayNumError(t.phoneInvalid)
       return
     }
     setBusy(true)
@@ -71,7 +77,10 @@ export default function Checkout() {
       <main className="center">
         <h2>{t.orderSuccess}</h2>
         <p>{t.orderId}: #{placed.id} — {t.total}: ৳{placed.total.toLocaleString()}</p>
-        <Link to="/" className="btn inline">{t.continueShopping}</Link>
+        <div className="row-center">
+          <Link to="/" className="btn inline">{t.continueShopping}</Link>
+          {user && <Link to="/profile#my-orders" className="btn inline add-cart">{t.myOrders}</Link>}
+        </div>
       </main>
     )
   }
@@ -144,7 +153,8 @@ export default function Checkout() {
                 {form.payment_method === 'nagad' && t.payToNagad}
               </p>
               <label>{t.senderNumber}
-                <input name="payment_number" required value={form.payment_number} onChange={change} />
+                <input name="payment_number" required value={form.payment_number} onChange={change} className={payNumError ? 'input-error' : ''} />
+                {payNumError && <span className="field-error">{payNumError}</span>}
               </label>
             </>
           )}

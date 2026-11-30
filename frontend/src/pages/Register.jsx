@@ -10,14 +10,20 @@ export default function Register() {
   const navigate = useNavigate()
   const [form, setForm] = useState({ name: '', email: '', phone: '', password: '' })
   const [error, setError] = useState('')
+  const [phoneError, setPhoneError] = useState('')
 
   function change(e) {
     setForm({ ...form, [e.target.name]: e.target.value })
+    if (e.target.name === 'phone') setPhoneError('')
   }
 
   async function submit(e) {
     e.preventDefault()
     setError('')
+    if (!/^01[3-9]\d{8}$/.test(form.phone.trim())) {
+      setPhoneError(t.phoneInvalid)
+      return
+    }
     try {
       const data = await api.register(form)
       saveUser(data.token, data.user)
@@ -38,7 +44,8 @@ export default function Register() {
           <input name="email" type="email" required value={form.email} onChange={change} />
         </label>
         <label>{t.phone}
-          <input name="phone" required value={form.phone} onChange={change} />
+          <input name="phone" required value={form.phone} onChange={change} className={phoneError ? 'input-error' : ''} />
+          {phoneError && <span className="field-error">{phoneError}</span>}
         </label>
         <label>{t.password}
           <input name="password" type="password" required minLength="6" value={form.password} onChange={change} />
