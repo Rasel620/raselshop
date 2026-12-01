@@ -10,6 +10,8 @@
   --muted: #71807a;
   --accent: #0f766e;
   --accent-dark: #0c3a36;
+  --shadow-sm: 0 1px 2px rgba(20, 32, 28, .05), 0 4px 14px rgba(20, 32, 28, .05);
+  --shadow-md: 0 2px 4px rgba(20, 32, 28, .06), 0 12px 32px rgba(20, 32, 28, .12);
 }
 * { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); }
@@ -32,7 +34,9 @@ button, a, input, select, textarea { transition: background-color 140ms ease, bo
 .badge { background: #e63946; color: #fff; border-radius: 999px; padding: 1px 7px; font-size: 12px; }
 .lang-btn { border: 1px solid #ccc; background: #fff; border-radius: 999px; padding: 5px 12px; cursor: pointer; font-weight: 600; }
 
-.hero { background: #0c3a36; color: #fff; border-radius: 16px; padding: 36px 28px; margin-bottom: 24px; }
+.hero { position: relative; overflow: hidden; background: linear-gradient(135deg, #0c3a36 55%, #0f766e 135%); color: #fff; border-radius: 16px; padding: 36px 28px; margin-bottom: 24px; }
+.hero-logo { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); height: 92px; width: auto; opacity: .14; filter: brightness(0) invert(1); pointer-events: none; }
+@media (max-width: 700px) { .hero-logo { height: 60px; right: 10px; } }
 .hero .btn, .hero a { color: #ffd9a8; }
 .hero h1 { margin: 0 0 8px; font-size: 30px; }
 .hero p { margin: 0; opacity: .92; }
@@ -235,4 +239,56 @@ td select { padding: 6px; border-radius: 6px; border: 1px solid #ddd; }
   .admin-side { position: static; flex-direction: row; flex-wrap: wrap; }
   .side-title { width: 100%; padding-bottom: 6px; }
   .side-spacer { display: none; }
+  .side-link { padding: 12px 14px; }
+}
+
+/* ---------- Modernization pass: motion, skeletons, toast, polish ---------- */
+.card { transition: box-shadow 160ms ease, transform 160ms ease; }
+.card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.card a img { transition: transform 300ms ease; }
+.card:hover a img { transform: scale(1.03); }
+.cart-item { transition: box-shadow 160ms ease; }
+.cart-item:hover { box-shadow: var(--shadow-sm); }
+.card-box, .stat-card { box-shadow: var(--shadow-sm); }
+tbody tr { transition: background-color 140ms ease; }
+tbody tr:hover > td { background: #fafcfa; }
+.detail-row:hover > td { background: #fafafa; }
+
+/* Consistent, visible focus for every form field */
+.form input:focus, .form textarea:focus, .form select:focus,
+.form-grid input:focus, .form-grid select:focus,
+.checkout-side input:focus, .search:focus, .admin-search:focus {
+  border-color: var(--accent);
+}
+
+/* Skeleton loading (product cards, pages, admin) */
+.skl { background: linear-gradient(90deg, #e9edeb 25%, #f4f6f4 50%, #e9edeb 75%); background-size: 200% 100%; animation: skl-wave 1.2s ease infinite; border-radius: 8px; }
+.skl-line { height: 14px; margin: 10px 0; }
+.skl-line.short { width: 55%; }
+.skl-img { aspect-ratio: 1; border-radius: 0; }
+.skl-card { background: #fff; border: 1px solid #eee; border-radius: 14px; overflow: hidden; }
+.skl-card .skl-line { margin: 12px 14px; }
+@keyframes skl-wave { to { background-position: -200% 0; } }
+
+/* Toast confirmation */
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--text); color: #fff; padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 14.5px; box-shadow: var(--shadow-md); z-index: 200; animation: toast-in 180ms ease; max-width: calc(100vw - 32px); text-align: center; }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 8px); } }
+
+/* Small spinner (buttons) + cart badge pulse + success check */
+.spinner { width: 15px; height: 15px; border: 2px solid rgba(255, 255, 255, .35); border-top-color: #fff; border-radius: 50%; display: inline-block; animation: spin .7s linear infinite; vertical-align: -2px; margin-right: 8px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.badge.pulse { animation: badge-pulse .3s ease; }
+@keyframes badge-pulse { 50% { transform: scale(1.35); } }
+.success-check { width: 64px; height: 64px; border-radius: 50%; background: #e6f4ea; color: #177245; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700; margin: 8px auto 14px; animation: pop .3s ease; }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } }
+
+/* Friendly empty states */
+.empty-state { text-align: center; padding: 44px 16px; color: var(--text-2); }
+.empty-icon { width: 58px; height: 58px; margin: 0 auto 14px; border-radius: 50%; background: var(--raised); display: flex; align-items: center; justify-content: center; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .skl, .toast, .badge.pulse, .success-check, .spinner { animation: none; }
+  .card, .card a img { transition: none; }
+  .card:hover { transform: none; }
+  .card:hover a img { transform: none; }
 }

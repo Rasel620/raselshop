@@ -7,10 +7,18 @@ export default function Cart() {
 
   if (cart.length === 0) {
     return (
-      <main className="center">
+      <main>
         <h2>{t.yourCart}</h2>
-        <p>{t.cartEmpty}</p>
-        <Link to="/" className="btn inline">{t.continueShopping}</Link>
+        <div className="empty-state">
+          <div className="empty-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" />
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+            </svg>
+          </div>
+          <p>{t.cartEmpty}</p>
+          <Link to="/" className="btn inline">{t.continueShopping}</Link>
+        </div>
       </main>
     )
   }

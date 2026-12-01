@@ -19,8 +19,21 @@ export default function Header() {
   const location = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
   const menuRef = useRef(null)
+  const [badgePulse, setBadgePulse] = useState(false)
+  const prevCount = useRef(cartCount)
 
-  // Close the profile menu on navigation or a click anywhere outside it
+  // A small pulse on the cart badge whenever something is added
+  useEffect(() => {
+    const increased = cartCount > prevCount.current
+    prevCount.current = cartCount
+    if (increased) {
+      setBadgePulse(true)
+      const timer = setTimeout(() => setBadgePulse(false), 320)
+      return () => clearTimeout(timer)
+    }
+  }, [cartCount])
+
+  // Close the profile menu on navigation, an outside click, or Escape
   useEffect(() => {
     setMenuOpen(false)
   }, [location.pathname])
@@ -28,8 +41,15 @@ export default function Header() {
     function onDocClick(e) {
       if (menuRef.current && !menuRef.current.contains(e.target)) setMenuOpen(false)
     }
+    function onKey(e) {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
     document.addEventListener('mousedown', onDocClick)
-    return () => document.removeEventListener('mousedown', onDocClick)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDocClick)
+      document.removeEventListener('keydown', onKey)
+    }
   }, [])
 
   function onLogoClick(e) {
@@ -55,12 +75,17 @@ export default function Header() {
         <Link to="/">{t.home}</Link>
         <Link to="/services">{t.services}</Link>
         <Link to="/cart">
-          {t.cart} {cartCount > 0 && <span className="badge">{cartCount}</span>}
+          {t.cart} {cartCount > 0 && <span className={`badge ${badgePulse ? 'pulse' : ''}`}>{cartCount}</span>}
         </Link>
         <Link to="/wishlist">{t.wishlist}</Link>
         {user ? (
           <div className="profile-menu" ref={menuRef}>
-            <button className="profile-btn" onClick={() => setMenuOpen((open) => !open)}>
+            <button
+              className="profile-btn"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-haspopup="true"
+              aria-expanded={menuOpen}
+            >
               <span className="avatar-sm">{(user.name || '?').trim().charAt(0).toUpperCase()}</span>
               <span className="profile-btn-name">{user.name}</span>
               <span className="caret">▾</span>

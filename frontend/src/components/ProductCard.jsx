@@ -3,7 +3,7 @@ import { useStore } from '../context/StoreContext'
 import { FALLBACK_IMG, productName } from '../i18n'
 
 export default function ProductCard({ product }) {
-  const { t, lang, addToCart, wishlist, toggleWishlist } = useStore()
+  const { t, lang, addToCart, wishlist, toggleWishlist, showToast } = useStore()
   const discount = product.old_price
     ? Math.round((1 - product.price / product.old_price) * 100)
     : 0
@@ -41,7 +41,10 @@ export default function ProductCard({ product }) {
         <button
           className="btn"
           disabled={product.stock < 1}
-          onClick={() => addToCart(product)}
+          onClick={() => {
+            addToCart(product)
+            showToast(t.addedToCart)
+          }}
         >
           {product.stock < 1 ? t.outOfStock : t.addToCart}
         </button>

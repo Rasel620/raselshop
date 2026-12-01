@@ -75,6 +75,7 @@ export default function Checkout() {
   if (placed) {
     return (
       <main className="center">
+        <div className="success-check" aria-hidden="true">✓</div>
         <h2>{t.orderSuccess}</h2>
         <p>{t.orderId}: #{placed.id} — {t.total}: ৳{placed.total.toLocaleString()}</p>
         <div className="row-center">
@@ -177,7 +178,10 @@ export default function Checkout() {
             <p className="note">{t.vatNote}</p>
           </div>
           {error && <p className="error">{error}</p>}
-          <button className="btn big-order" disabled={busy}>{t.placeOrder}</button>
+          <button className="btn big-order" disabled={busy}>
+            {busy && <span className="spinner" aria-hidden="true" />}
+            {t.placeOrder}
+          </button>
         </aside>
       </form>
     </main>

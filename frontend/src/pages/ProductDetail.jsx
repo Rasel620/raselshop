@@ -11,7 +11,7 @@ import ProductCard from '../components/ProductCard'
 export default function ProductDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const { t, lang, addToCart } = useStore()
+  const { t, lang, addToCart, showToast } = useStore()
   const [product, setProduct] = useState(null)
   const [related, setRelated] = useState([])
   const [quantity, setQuantity] = useState(1)
@@ -31,8 +31,22 @@ export default function ProductDetail() {
       .catch((e) => setError(e.message))
   }, [id])
 
+  // The tab title names the product being viewed
+  useEffect(() => {
+    if (product) document.title = `${productName(product, lang)} · ${t.shopName}`
+  }, [product, lang, t])
+
   if (error) return <main><p className="error">{error}</p></main>
-  if (!product) return <main><p className="center">{t.loading}</p></main>
+  if (!product) {
+    return (
+      <main aria-hidden="true">
+        <div className="skl skl-line" style={{ width: '35%' }} />
+        <div className="skl" style={{ height: 320, marginTop: 12 }} />
+        <div className="skl skl-line" />
+        <div className="skl skl-line short" />
+      </main>
+    )
+  }
 
   const discount = product.old_price
     ? Math.round((1 - product.price / product.old_price) * 100)
@@ -41,6 +55,11 @@ export default function ProductDetail() {
   function buyNow() {
     addToCart(product, quantity)
     navigate('/checkout')
+  }
+
+  function addWithToast() {
+    addToCart(product, quantity)
+    showToast(t.addedToCart)
   }
 
   return (
@@ -95,7 +114,7 @@ export default function ProductDetail() {
             <button
               className="btn add-cart"
               disabled={product.stock < 1}
-              onClick={() => addToCart(product, quantity)}
+              onClick={addWithToast}
             >
               {t.addToCart}
             </button>

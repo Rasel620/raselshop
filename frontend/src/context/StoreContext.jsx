@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { translations } from '../i18n'
 
 const StoreContext = createContext(null)
@@ -96,9 +96,18 @@ export function StoreProvider({ children }) {
   const cartCount = cart.reduce((sum, i) => sum + i.quantity, 0)
   const cartTotal = cart.reduce((sum, i) => sum + i.product.price * i.quantity, 0)
 
+  // Small toast confirmation (e.g. "Added to cart"), auto-dismissing
+  const [toast, setToast] = useState('')
+  const toastTimer = useRef(null)
+  function showToast(message) {
+    setToast(message)
+    if (toastTimer.current) clearTimeout(toastTimer.current)
+    toastTimer.current = setTimeout(() => setToast(''), 2400)
+  }
+
   return (
     <StoreContext.Provider
-      value={{ lang, setLang, t, cart, addToCart, removeFromCart, setQuantity, clearCart, cartCount, cartTotal, user, saveUser, logoutUser, wishlist, toggleWishlist }}
+      value={{ lang, setLang, t, cart, addToCart, removeFromCart, setQuantity, clearCart, cartCount, cartTotal, user, saveUser, logoutUser, wishlist, toggleWishlist, toast, showToast }}
     >
       {children}
     </StoreContext.Provider>

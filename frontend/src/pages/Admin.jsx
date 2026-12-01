@@ -39,6 +39,7 @@ export default function Admin() {
   const [newCategory, setNewCategory] = useState('')
   const [renamingId, setRenamingId] = useState(null)
   const [renameValue, setRenameValue] = useState('')
+  const [loading, setLoading] = useState(true)
 
   async function loadAll() {
     const [p, o, u, c, pr] = await Promise.all([
@@ -53,6 +54,7 @@ export default function Admin() {
     if (u) setUsers(u)
     if (c) setCategories(c)
     if (pr) setProfile(pr)
+    setLoading(false)
   }
 
   useEffect(() => {
@@ -278,6 +280,16 @@ export default function Admin() {
         <div className="admin-content">
           {error && <p className="error">{error}</p>}
 
+          {loading ? (
+            <div aria-hidden="true">
+              <div className="skl skl-line" style={{ width: '30%', height: 24 }} />
+              <div className="skl" style={{ height: 120, margin: '14px 0' }} />
+              <div className="skl skl-line" />
+              <div className="skl skl-line" />
+              <div className="skl skl-line short" />
+            </div>
+          ) : (
+            <>
           {view === 'dashboard' && (
             <>
               <h2 className="admin-title">{t.dashboard}</h2>
@@ -530,6 +542,8 @@ export default function Admin() {
                   </tbody>
                 </table>
               </div>
+            </>
+          )}
             </>
           )}
         </div>

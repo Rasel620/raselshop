@@ -4,7 +4,7 @@ import { api } from '../api'
 import { useStore } from '../context/StoreContext'
 
 export default function Profile() {
-  const { t, user, saveUser, logoutUser } = useStore()
+  const { t, user, saveUser, logoutUser, showToast } = useStore()
   const navigate = useNavigate()
   const [form, setForm] = useState({ name: '', phone: '', address: '' })
   const [orders, setOrders] = useState([])
@@ -38,6 +38,7 @@ export default function Profile() {
       const updated = await api.updateMe(form)
       saveUser(localStorage.getItem('user_token'), updated)
       setMsg(t.saved)
+      showToast(t.saved)
     } catch (err) {
       setError(err.message)
     }

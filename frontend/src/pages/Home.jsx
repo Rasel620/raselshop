@@ -12,10 +12,22 @@ export default function Home() {
   const [category, setCategory] = useState('')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [slow, setSlow] = useState(false)
 
   useEffect(() => {
     api.getCategories().then(setCategories).catch(() => {})
   }, [])
+
+  // If loading takes a while, the free server is probably waking up —
+  // say so instead of leaving a silent skeleton on screen.
+  useEffect(() => {
+    if (!loading) {
+      setSlow(false)
+      return
+    }
+    const timer = setTimeout(() => setSlow(true), 6000)
+    return () => clearTimeout(timer)
+  }, [loading])
 
   useEffect(() => {
     setLoading(true)
@@ -44,6 +56,7 @@ export default function Home() {
   return (
     <main>
       <section className="hero">
+        <img className="hero-logo" src="/logo-rs.png" alt="" aria-hidden="true" />
         <h1>{t.heroTitle}</h1>
         <p>{t.heroText}</p>
       </section>
@@ -85,8 +98,17 @@ export default function Home() {
       )}
 
       {error && <p className="error">{t.loadError}</p>}
+      {loading && slow && <p className="note center">{t.wakingNote}</p>}
       {loading ? (
-        <p className="center">{t.loading}</p>
+        <div className="grid" aria-hidden="true">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <div className="skl-card" key={i}>
+              <div className="skl skl-img" />
+              <div className="skl skl-line" />
+              <div className="skl skl-line short" />
+            </div>
+          ))}
+        </div>
       ) : products.length === 0 ? (
         <p className="center">{t.noProducts}</p>
       ) : (
