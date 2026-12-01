@@ -183,7 +183,10 @@ td select { padding: 6px; border-radius: 6px; border: 1px solid #ddd; }
   .checkout-layout { grid-template-columns: 1fr; }
   .form-grid { grid-template-columns: 1fr; }
 }
-.topbar { background: #0c3a36; color: #dcebe8; font-size: 13px; padding: 8px 20px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.announce-bar { background: #0c3a36; color: #eaf3f1; font-size: 13.5px; font-weight: 600; padding: 9px 48px 9px 20px; text-align: center; position: relative; animation: announce-in 240ms ease; }
+.announce-close { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #c9d6d3; font-size: 13px; cursor: pointer; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.announce-close:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+@keyframes announce-in { from { opacity: 0; } }
 .site-footer { background: #10201e; color: #c9d6d3; margin-top: 48px; }
 .footer-grid { max-width: 1100px; margin: 0 auto; padding: 40px 20px 28px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; }
 .footer-col { display: flex; flex-direction: column; gap: 10px; font-size: 14px; }

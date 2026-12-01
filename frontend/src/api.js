@@ -62,6 +62,9 @@ export const api = {
       headers: { Authorization: `Bearer ${localStorage.getItem('user_token')}` },
     }),
   adminProfile: () => request('/api/admin/profile', { headers: adminHeaders() }),
+  getAnnouncement: () => request('/api/settings/announcement'),
+  updateAnnouncement: (data) =>
+    request('/api/admin/settings/announcement', { method: 'PUT', headers: adminHeaders(), body: JSON.stringify(data) }),
   getCategoriesAdmin: () => request('/api/admin/categories', { headers: adminHeaders() }),
   createCategory: (name) =>
     request('/api/admin/categories', { method: 'POST', headers: adminHeaders(), body: JSON.stringify({ name }) }),

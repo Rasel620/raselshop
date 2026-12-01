@@ -102,3 +102,19 @@ def seed_products(db: Session):
             changed = True
     if changed:
         db.commit()
+
+
+ANNOUNCEMENT_DEFAULTS = {
+    "announcement_enabled": "1",
+    "announcement_en": "Get 10% off with code WELCOME10",
+    "announcement_bn": "WELCOME10 কোডে ১০% ছাড়",
+}
+
+
+def seed_settings(db: Session):
+    """First run only: default announcement-bar settings. Existing values
+    (edited by the owner in the admin panel) are never overwritten."""
+    for key, value in ANNOUNCEMENT_DEFAULTS.items():
+        if db.query(models.SiteSetting).filter(models.SiteSetting.key == key).first() is None:
+            db.add(models.SiteSetting(key=key, value=value))
+    db.commit()

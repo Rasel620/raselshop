@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useStore } from '../context/StoreContext'
+import AnnouncementBar from './AnnouncementBar'
 
 // Shop logo: the owner's RS monogram (green gradient, bag handle on the R),
 // supplied by Rasel on 2026-11-26. The image is wide, so height drives the size.
@@ -62,10 +63,7 @@ export default function Header() {
 
   return (
     <>
-    <div className="topbar">
-      <span>{t.topBarNote}</span>
-      <span>{t.paymentHelp}</span>
-    </div>
+    <AnnouncementBar />
     <header className="header">
       <Link to="/" className="logo" onClick={onLogoClick}>
         <LogoMark />

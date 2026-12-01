@@ -102,3 +102,13 @@ class OrderItem(Base):
     quantity = Column(Integer, nullable=False, default=1)
 
     order = relationship("Order", back_populates="items")
+
+
+class SiteSetting(Base):
+    """Tiny key-value store for shop-wide settings the owner can change
+    from the admin panel (currently: the announcement bar)."""
+
+    __tablename__ = "settings"
+
+    key = Column(String(100), primary_key=True)
+    value = Column(String, nullable=False, default="")

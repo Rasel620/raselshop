@@ -40,21 +40,37 @@ export default function Admin() {
   const [renamingId, setRenamingId] = useState(null)
   const [renameValue, setRenameValue] = useState('')
   const [loading, setLoading] = useState(true)
+  const [announcement, setAnnouncement] = useState({ enabled: true, text_en: '', text_bn: '' })
+  const [annSaved, setAnnSaved] = useState(false)
 
   async function loadAll() {
-    const [p, o, u, c, pr] = await Promise.all([
+    const [p, o, u, c, pr, an] = await Promise.all([
       api.getProducts().catch(() => null),
       api.getOrders().catch(() => null),
       api.getUsersAdmin().catch(() => null),
       api.getCategoriesAdmin().catch(() => null),
       api.adminProfile().catch(() => null),
+      api.getAnnouncement().catch(() => null),
     ])
     if (p) setProducts(p)
     if (o) setOrders(o)
     if (u) setUsers(u)
     if (c) setCategories(c)
     if (pr) setProfile(pr)
+    if (an) setAnnouncement(an)
     setLoading(false)
+  }
+
+  async function saveAnnouncement() {
+    setError('')
+    setAnnSaved(false)
+    try {
+      const saved = await api.updateAnnouncement(announcement)
+      setAnnouncement(saved)
+      setAnnSaved(true)
+    } catch (e) {
+      setError(e.message)
+    }
   }
 
   useEffect(() => {
@@ -243,6 +259,7 @@ export default function Admin() {
     { key: 'categories', label: t.categories, count: categories.length },
     { key: 'orders', label: t.orders, count: pendingCount || null },
     { key: 'customers', label: t.customers, count: users.length },
+    { key: 'announcement', label: t.announcement },
   ]
 
   const shownProducts = products.filter((p) =>
@@ -512,6 +529,48 @@ export default function Admin() {
                   </tbody>
                 </table>
               </div>
+            </>
+          )}
+
+          {view === 'announcement' && (
+            <>
+              <h2 className="admin-title">{t.announcement}</h2>
+              <form
+                className="form"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  saveAnnouncement()
+                }}
+              >
+                <label style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                  <input
+                    type="checkbox"
+                    checked={announcement.enabled}
+                    onChange={(e) => setAnnouncement({ ...announcement, enabled: e.target.checked })}
+                    style={{ width: 18, height: 18 }}
+                  />
+                  {t.announcementEnabled}
+                </label>
+                <label>
+                  {t.announcementEn}
+                  <input
+                    value={announcement.text_en}
+                    onChange={(e) => setAnnouncement({ ...announcement, text_en: e.target.value })}
+                    maxLength={300}
+                  />
+                </label>
+                <label>
+                  {t.announcementBn}
+                  <input
+                    value={announcement.text_bn}
+                    onChange={(e) => setAnnouncement({ ...announcement, text_bn: e.target.value })}
+                    maxLength={300}
+                  />
+                </label>
+                <p className="note">{t.announcementHint}</p>
+                {annSaved && <p className="ok-text">✓ {t.saved}</p>}
+                <button className="btn">{t.save}</button>
+              </form>
             </>
           )}
 
